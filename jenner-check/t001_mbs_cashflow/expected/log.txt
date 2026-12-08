@@ -1,0 +1,132 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5
+6          data Project_1_MBS;
+7          format
+8          Beg_Bal dollar15.2
+9          Default dollar15.2
+10         Net_Bal dollar15.2
+11         Payment dollar15.2
+12         Interest_Pay dollar15.2
+13         Principle dollar15.2
+14         Ending_Bal dollar15.2
+15         Reserve dollar15.2
+16
+17         Avail_Cash_A dollar15.2
+18         Beg_Bal_A dollar15.2
+19         Sched_Pay_A dollar15.2
+20         Act_Pay_A dollar15.2
+21         Interest_A dollar15.2
+22         Principle_A dollar15.2
+23         End_Bal_A dollar15.2
+24
+25         Avail_Cash_B dollar15.2
+26         Beg_Bal_B dollar15.2
+27         End_Bal_B dollar15.2
+28         Sched_Pay_B dollar15.2
+29         Act_Pay_B dollar15.2
+30         Interest_B dollar15.2
+31         Principle_B dollar15.2
+32
+33         Avail_Cash_C dollar15.2
+34         Beg_Bal_C dollar15.2
+35         End_Bal_C dollar15.2
+36         Sched_Pay_C dollar15.2
+37         Act_Pay_C dollar15.2
+38         Interest_C dollar15.2
+39         Principle_C dollar15.2;
+40
+41
+42
+43         Reserve = 0;
+44
+45         do Month = 1 to 360;
+46
+47
+48         if Month = 1 then Beg_Bal = 52000000;
+49         else Beg_Bal = Ending_Bal;
+50
+51         Default = Beg_Bal * 0.0025;
+52
+53         Net_Bal = Beg_Bal - Default;
+54
+55         Payment = PMT(0.005, 360 - Month +1, Net_Bal, 0);
+56
+57         Interest_Pay = Net_Bal * 0.005;
+58
+59         Principle = Payment - Interest_Pay;
+60
+61         Ending_Bal = Net_Bal - Principle;
+62
+63         /*Pool A*/
+64         Avail_Cash_A = Payment + Reserve;
+65
+66         if Month = 1 then Beg_Bal_A = 25000000;
+67         else Beg_Bal_A = End_Bal_A;
+68
+69         Sched_Pay_A = pmt(0.004166667, 360 - Month + 1, Beg_Bal_A, 0);
+70
+71         if Avail_Cash_A > Sched_Pay_A then Act_Pay_A = Sched_Pay_A;
+72         else Act_Pay_A = Avail_Cash_A;
+73
+74         Interest_A = Beg_Bal_A * 0.004166667;
+75         Principle_A = Act_Pay_A - Interest_A;
+76         End_Bal_A = Beg_Bal_A - Principle_A;
+77
+78         /*Pool B*/
+79         Avail_Cash_B = Avail_Cash_A - Act_Pay_A;
+80
+81         if Month = 1 then Beg_Bal_B = 20000000;
+82         else Beg_Bal_B = End_Bal_B;
+83
+84         Sched_Pay_B = pmt(0.005833333, 360 - Month + 1, Beg_Bal_B, 0);
+85
+86         if Avail_Cash_B > Sched_Pay_B then Act_Pay_B = Sched_Pay_B;
+87         else Act_Pay_B = Avail_Cash_B;
+88
+89         Interest_B = Beg_Bal_B * 0.005833333;
+90         Principle_B = Act_Pay_B - Interest_B;
+91         End_Bal_B = Beg_Bal_B - Principle_B;
+92
+93         /*Pool C*/
+94         Avail_Cash_C = Avail_Cash_B - Act_Pay_B;
+95
+96         if Month = 1 then Beg_Bal_C = 4000000;
+97         else Beg_Bal_C = End_Bal_C;
+98
+99         Sched_Pay_C = pmt(0.0075, 360 - Month + 1, Beg_Bal_C, 0);
+100
+101        if Avail_Cash_C > Sched_Pay_C then Act_Pay_C = Sched_Pay_C;
+102        else Act_Pay_C = Avail_Cash_C;
+103
+104        Interest_C = Beg_Bal_C * 0.0075;
+105        Principle_C = Act_Pay_C - Interest_C;
+106        End_Bal_C = Beg_Bal_C - Principle_C;
+107
+108        Reserve = Avail_Cash_C - Act_Pay_C;
+109
+110        output;
+111        end;
+112
+113        run;
+NOTE: DATA WORK.PROJECT_1_MBS
+
+
+NOTE: The data set WORK.PROJECT_1_MBS has 360 observations and 30 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+114
+115        title "Full Project 1 data - MBS";
+116        proc print data = Project_1_MBS;run;
+NOTE: PROC PRINT data=WORK.PROJECT_1_MBS
+
+
+NOTE: There were 100 observations read from the data set WORK.PROJECT_1_MBS.
+NOTE: PROC PRINT elapsed:
+  wall  0.03 seconds
+  cpu   0.03 seconds
+117

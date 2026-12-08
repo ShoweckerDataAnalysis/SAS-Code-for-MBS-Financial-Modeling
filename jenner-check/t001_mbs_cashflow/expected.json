@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-08T16:54:31.077797Z",
+  "_captured_run_id": "r_ac633be8bd3249a1a23c26d8180f993e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PROJECT_1_MBS has 360 observations and 30 variables.",
+    "NOTE: There were 100 observations read from the data set WORK.PROJECT_1_MBS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

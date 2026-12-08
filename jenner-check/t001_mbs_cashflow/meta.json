@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_mbs_cashflow",
+  "source_file": "Project 1.sas",
+  "source_blob_sha": "67cb288227eac30d6ea9a8b17c343477eb075b19",
+  "source_commit": "3c869c627d0f1765797ae856a446285dcaf06517",
+  "notes": "Three-tranche MBS cash flow waterfall over 360 months; script unchanged, no input data needed."
+}
